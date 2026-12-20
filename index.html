@@ -1,1 +1,73 @@
+"""
+=====================================================
+ CALCULADORA DE IMC (Índice de Massa Corporal)
+=====================================================
+ Criado por: Claude, assistente de IA desenvolvido pela Anthropic
+ Data de criação: 20/12/2026
+ Solicitado por: o usuário que pediu este código
 
+ Descrição:
+   Calcula o IMC de um adulto a partir do peso e da altura
+   e mostra a classificação segundo a Organização Mundial
+   da Saúde (OMS).
+
+ AVISO: Este programa é apenas educativo. Ele NÃO substitui
+ a avaliação de um médico ou nutricionista.
+=====================================================
+"""
+
+
+def calcular_imc(peso_kg: float, altura_m: float) -> float:
+    """Fórmula: IMC = peso (kg) / altura (m) ao quadrado."""
+    return peso_kg / (altura_m ** 2)
+
+
+def classificar_imc(imc: float) -> str:
+    """Classificação da OMS para adultos."""
+    if imc < 18.5:
+        return "Abaixo do peso"
+    elif imc < 25:
+        return "Peso normal"
+    elif imc < 30:
+        return "Sobrepeso"
+    elif imc < 35:
+        return "Obesidade grau I"
+    elif imc < 40:
+        return "Obesidade grau II"
+    else:
+        return "Obesidade grau III"
+
+
+def ler_numero(mensagem: str) -> float:
+    """Lê um número positivo; aceita vírgula ou ponto."""
+    while True:
+        try:
+            valor = float(input(mensagem).replace(",", "."))
+            if valor > 0:
+                return valor
+            print("Digite um valor maior que zero.")
+        except ValueError:
+            print("Valor inválido. Digite apenas números.")
+
+
+def main():
+    print("=" * 45)
+    print("   CALCULADORA DE IMC")
+    print("   Criado por Claude (Anthropic)")
+    print("=" * 45)
+
+    peso = ler_numero("Peso em kg (ex: 70,5): ")
+    altura = ler_numero("Altura em metros (ex: 1,75): ")
+
+    imc = calcular_imc(peso, altura)
+    classificacao = classificar_imc(imc)
+
+    print("\n--- RESULTADO ---")
+    print(f"Seu IMC: {imc:.1f}")
+    print(f"Classificação: {classificacao}")
+    print("\nLembre-se: consulte um profissional de saúde")
+    print("para uma avaliação completa.")
+
+
+if __name__ == "__main__":
+    main()
